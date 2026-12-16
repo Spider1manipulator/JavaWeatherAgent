@@ -1,0 +1,11 @@
+/build/
+/runtime/
+*.class
+*.log
+*.ics
+*.docx
+*.zip
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

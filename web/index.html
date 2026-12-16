@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>晨课 · Java 一周课表</title>
+  <link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css">
+  <script src="icons.js" defer></script><script src="course.js" defer></script>
+  <script src="effects.js" defer></script><script src="app.js" defer></script>
+</head>
+<body data-scene="rain">
+  <canvas id="trail" aria-hidden="true"></canvas>
+  <main>
+    <header>
+      <div class="brand"><img src="logo.svg" alt="" width="40" height="40"><b>晨课</b><span>Java 排课助手</span></div>
+      <div class="tools">
+        <span class="city"><i data-icon="pin"></i>杭州</span>
+        <div id="scene" role="group" aria-label="天气主题预览，不改变排课">
+          <span></span>
+          <button data-theme="auto" title="跟随所选日期的天气" aria-pressed="true"><i data-icon="wand"></i>自动</button>
+          <button data-theme="sun" title="预览晴天主题" aria-pressed="false"><i data-icon="sun"></i>晴天</button>
+          <button data-theme="rain" title="预览雨天主题" aria-pressed="false"><i data-icon="rain"></i>雨天</button>
+        </div>
+        <button class="circle" id="sound" aria-label="开启音效" title="开启音效"><i data-icon="mute"></i></button>
+        <button class="circle" id="options" aria-label="设置" title="设置"><i data-icon="settings"></i></button>
+      </div>
+    </header>
+    <section class="hero" aria-label="一周课程概览">
+      <div class="sky" aria-hidden="true">
+        <div class="light"></div><div class="planet"></div>
+        <svg class="waves" viewBox="0 0 1200 310" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="a" x1="0" y1="0" x2="1" y2=".25"><stop stop-color="var(--w1)" stop-opacity="0"/><stop offset=".56" stop-color="var(--w1)"/><stop offset=".78" stop-color="var(--w2)"/><stop offset="1" stop-color="var(--w3)"/></linearGradient>
+            <linearGradient id="b" x1=".5" y1="0" x2=".5" y2="1"><stop stop-color="var(--edge)"/><stop offset=".22" stop-color="var(--w3)" stop-opacity=".5"/><stop offset="1" stop-color="var(--w1)" stop-opacity=".04"/></linearGradient>
+            <linearGradient id="c"><stop offset=".25" stop-color="var(--w2)" stop-opacity="0"/><stop offset=".55" stop-color="var(--edge)"/><stop offset=".76" stop-color="var(--w2)"/><stop offset="1" stop-color="var(--edge)"/></linearGradient>
+          </defs>
+          <path d="M210 308 Q500 324 644 138 C820 -65 922 323 1210 50 V320 H210Z" fill="url(#a)" opacity=".33"/>
+          <path d="M250 290 C590 300 595 93 815 145 S1080 188 1210 58 V320H250Z" fill="url(#b)" opacity=".45"/>
+          <path d="M-15 236 C255 128 455 438 730 222 S1040 313 1210 129 V320H-15Z" fill="url(#a)" opacity=".64"/>
+          <path d="M160 290 C560 374 550 85 900 212 Q1040 255 1210 145 V320H160Z" fill="url(#b)" opacity=".56"/>
+          <path d="M370 310 C600 302 641 104 922 236 Q1020 285 1210 178 V320H370Z" fill="url(#a)" opacity=".55"/>
+          <g id="filaments" fill="none" stroke="url(#c)" stroke-width=".8"></g>
+        </svg>
+        <div class="haze"></div><canvas id="atmosphere"></canvas>
+        <div class="stage"><div class="shadow"></div><div class="float">
+          <img class="day-art" src="sun.webp" alt=""><img class="night-art" src="rain.webp" alt="">
+        </div></div>
+        <div class="weather-art" id="ornament"></div><span class="star one">✦</span><span class="star two">✦</span><span class="star three">✦</span>
+      </div>
+      <div class="intro">
+        <div class="sync"><span class="signal"></span><span id="agent">正在连接助手</span><em></em><span id="time">读取中</span><button id="refresh" aria-label="刷新预报" title="刷新预报"><i data-icon="refresh"></i></button></div>
+        <h1>Java 一周课表</h1>
+        <div class="range"><i data-icon="calendar"></i><span id="range">获取日期中</span><span>·</span>共 21 节课</div>
+        <div class="actions"><button class="primary" id="export"><i data-icon="download"></i>导出课表</button><button id="rules"><i data-icon="spark"></i>排课规则</button></div>
+      </div>
+      <div id="preview" hidden>主题预览 · 课表仍按实际预报安排</div>
+    </section>
+    <div id="notice" role="status" hidden></div>
+    <nav id="days" aria-label="选择课程日期"></nav>
+    <div class="dashboard">
+      <section id="schedule" class="panel" aria-label="上午课程"></section>
+      <section id="weather" class="panel" aria-label="决策依据"></section>
+    </div>
+    <footer><span>杭州 · 北京时间</span><span>天气数据来自 <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></span></footer>
+  </main>
+  <dialog id="modal" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title"></h2><button class="circle" aria-label="关闭" id="close"><i data-icon="close"></i></button></div><div id="details"></div></dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
